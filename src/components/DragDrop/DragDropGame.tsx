@@ -51,10 +51,11 @@ export default function DragDropGame({
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      activationConstraint: { distance: 5 },
+      activationConstraint: { distance: 8 },
     }),
+    // Delay lets a vertical pan become a scroll instead of a drag on mobile.
     useSensor(TouchSensor, {
-      activationConstraint: { distance: 5 },
+      activationConstraint: { delay: 180, tolerance: 10 },
     }),
   );
 

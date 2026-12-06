@@ -3,8 +3,19 @@
 html,
 body,
 #root {
-  height: 100%;
   margin: 0;
+  min-height: 100%;
+}
+
+html,
+body {
+  /* Allow the game document to scroll inside the host iframe on mobile. */
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 body {
@@ -15,6 +26,7 @@ body {
 
 #root {
   min-height: 100%;
+  height: auto;
 }
 
 .game-shell {
@@ -24,6 +36,8 @@ body {
   flex-direction: column;
   gap: 1rem;
   padding: 1.15rem 1.25rem 1.4rem;
+  /* Extra bottom space so the last word chips aren't clipped by the host chrome. */
+  padding-bottom: max(1.4rem, env(safe-area-inset-bottom, 0px));
   background:
     radial-gradient(circle at 8% 0%, rgba(180, 83, 9, 0.1), transparent 32%),
     radial-gradient(circle at 100% 12%, rgba(63, 98, 18, 0.1), transparent 28%),
@@ -373,13 +387,15 @@ body {
   overflow-wrap: anywhere;
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  /* Allow vertical page scroll; drag starts after a short press (see TouchSensor). */
+  touch-action: pan-y;
 }
 
 .word-tile.is-dragging {
   z-index: 20;
   cursor: grabbing;
   box-shadow: 0 14px 28px rgba(42, 33, 24, 0.16);
+  touch-action: none;
 }
 
 .word-tile.is-used {

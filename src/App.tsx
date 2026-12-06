@@ -7,7 +7,7 @@ import { buildConfig, type Question } from "./game/build-config";
 import { gradeAnswers, solvedSentence } from "./game/grade-answers";
 import "./index.css";
 
-const GAME_VERSION = "v1.2";
+const GAME_VERSION = "v1.3";
 
 interface GameData {
   timeLimit: number;
