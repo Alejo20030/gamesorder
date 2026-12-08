@@ -7,7 +7,8 @@ import { buildConfig, type Question } from "./game/build-config";
 import { gradeAnswers, solvedSentence } from "./game/grade-answers";
 import "./index.css";
 
-const GAME_VERSION = "v1.3";
+const GAME_VERSION = "v1.4";
+const TIME_LIMIT_SECONDS = 50;
 
 interface GameData {
   timeLimit: number;
@@ -17,13 +18,12 @@ interface GameData {
 
 function VersionMark({ floating = false }: { floating?: boolean }) {
   return (
-    <div
+    <span
       className={`version-mark${floating ? " is-floating" : ""}`}
       aria-label={`Versión ${GAME_VERSION}`}
     >
-      <span>versión</span>
       {GAME_VERSION}
-    </div>
+    </span>
   );
 }
 
@@ -63,7 +63,7 @@ function formatTime(seconds: number) {
 
 export default function App() {
   const [gameData, setGameData] = useState<GameData | null>(null);
-  const [timeLeft, setTimeLeft] = useState(300);
+  const [timeLeft, setTimeLeft] = useState(TIME_LIMIT_SECONDS);
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [currentConfig, setCurrentConfig] = useState<DragAndDropConfig | null>(
     null,
@@ -117,14 +117,14 @@ export default function App() {
       console.log("Mensaje recibido del host:", data);
       loadedQuestionIdRef.current = incoming._id;
       setCurrentQuestion(incoming);
-      setTimeLeft(300);
+      setTimeLeft(TIME_LIMIT_SECONDS);
       setLoadError(null);
       setResult(null);
       setPendingAnswers(null);
       setContinuing(false);
 
       setGameData({
-        timeLimit: 300,
+        timeLimit: TIME_LIMIT_SECONDS,
         attempt: 1,
         currentQuestionId: incoming._id,
       });
@@ -250,7 +250,7 @@ export default function App() {
         <div className="game-actions">
           <VersionMark />
           <div
-            className={`timer-pill${timeLeft <= 30 ? " is-low" : ""}`}
+            className={`timer-pill${timeLeft <= 10 ? " is-low" : ""}`}
             role="timer"
             aria-live="polite"
             aria-label={`Tiempo restante ${formatTime(timeLeft)}`}
