@@ -387,15 +387,14 @@ body {
   overflow-wrap: anywhere;
   cursor: grab;
   user-select: none;
-  /* Allow vertical page scroll; drag starts after a short press (see TouchSensor). */
-  touch-action: pan-y;
+  /* Capture the gesture so drag wins over page scroll on the tile. */
+  touch-action: none;
 }
 
 .word-tile.is-dragging {
   z-index: 20;
   cursor: grabbing;
   box-shadow: 0 14px 28px rgba(42, 33, 24, 0.16);
-  touch-action: none;
 }
 
 .word-tile.is-used {

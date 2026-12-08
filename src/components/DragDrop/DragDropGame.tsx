@@ -5,7 +5,6 @@ import {
   useSensor,
   useSensors,
   PointerSensor,
-  TouchSensor,
 } from "@dnd-kit/core";
 
 import DragItemCard from "./DragItemCard";
@@ -52,10 +51,6 @@ export default function DragDropGame({
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: { distance: 8 },
-    }),
-    // Delay lets a vertical pan become a scroll instead of a drag on mobile.
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 180, tolerance: 10 },
     }),
   );
 
